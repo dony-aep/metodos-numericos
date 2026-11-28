@@ -2,6 +2,29 @@
 
 Todos los cambios importantes de este proyecto se documentan aquí.
 
+## [0.5.1] - 2026-11-27
+
+Versión de mantenimiento, sin cambios en la interfaz ni en los cálculos. Vuelve a dejar el proyecto
+en **0 vulnerabilidades** (`npm audit`).
+
+### Security
+- Resueltas las 18 vulnerabilidades que reportaba `npm audit` (3 altas y 15 moderadas), que cubren
+  las 18 alertas abiertas de Dependabot. Todas vienen de dependencias transitivas del CLI de
+  `shadcn` y del toolchain de lint, y ninguna llega al bundle publicado: `undici` (validación TLS
+  omitida y envenenamiento de caché por redirecciones, entre otras), `systeminformation`
+  (inyección de comandos en Windows), `zod` (agotamiento de memoria, `GHSA-mrhx-c7xc-m3w5`),
+  `fast-uri`, `minimatch`, `hono` y `@hono/node-server`.
+- Las arrastran las actualizaciones de `shadcn`, `eslint` y `typescript-eslint`, sin forzar
+  ninguna versión. `shadcn` 4.23 cambia `@modelcontextprotocol/sdk` por
+  `@modelcontextprotocol/server`, así que `hono` y `@hono/node-server` salen del árbol. `zod`
+  sube a 4.6.7 con `npm audit fix`, dentro del rango que ya declaran sus dependientes.
+
+### Changed
+- Stack al día en sus últimas versiones compatibles: `react-router` 8.5.3, `vite` 8.4.0,
+  `@vitejs/plugin-react` 6.3.0, `tailwindcss` y `@tailwindcss/vite` 4.3.5, `lucide-react` 1.82.0,
+  `mathjs` 15.3.0, `katex` 0.19.1, `echarts-for-react` 3.1.0, `tailwind-merge` 3.7.1, `eslint`
+  10.16.0, `typescript-eslint` 8.74.0, `shadcn` 4.23.1 y `@types/node` 24.19.4.
+
 ## [0.5.0] - 2026-10-23
 
 Rediseño de la interfaz sobre una rejilla de cuaderno, con la teoría de los dieciséis métodos
