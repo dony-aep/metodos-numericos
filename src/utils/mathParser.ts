@@ -23,12 +23,13 @@ export function createMathFunction(expression: string): (x: number) => number {
   };
 }
 
+// Un único punto de prueba puede quedar fuera del dominio de una expresión válida.
+export const validationXValues = [1, 0, -1, 0.5, 2, -2, 3, 5, 10, -10, 100, -100, 1000, -1000] as const;
+
 export function validateExpression(expression: string): { valid: boolean; error?: string } {
   try {
     const fn = createMathFunction(expression);
-    const testValue = fn(1);
-    
-    if (typeof testValue !== 'number' || isNaN(testValue)) {
+    if (!validationXValues.some(x => !Number.isNaN(fn(x)))) {
       return { valid: false, error: 'La expresión no produce un valor numérico válido' };
     }
     

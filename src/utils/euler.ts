@@ -1,5 +1,5 @@
 import { parse } from 'mathjs';
-import { createMathFunction } from '@/utils/mathParser';
+import { createMathFunction, validationXValues } from '@/utils/mathParser';
 import type { EulerInput, EulerStep, EulerResult } from '@/types/euler';
 
 /**
@@ -26,11 +26,15 @@ function createTwoVarFunction(expression: string): (x: number, y: number) => num
   };
 }
 
+const validationYValues = [1, 0, -1, 2, 5, 10, 100] as const;
+
 export function validateTwoVarExpression(expression: string): { valid: boolean; error?: string } {
   try {
     const fn = createTwoVarFunction(expression);
-    const testValue = fn(0, 1);
-    if (typeof testValue !== 'number' || isNaN(testValue)) {
+    const hasNumericValue = validationXValues.some(x =>
+      validationYValues.some(y => !Number.isNaN(fn(x, y)))
+    );
+    if (!hasNumericValue) {
       return { valid: false, error: 'La expresión f(x, y) no produce un valor numérico válido.' };
     }
     return { valid: true };
