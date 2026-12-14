@@ -42,8 +42,8 @@ export function ConvergencePlot({ iterations }: ConvergencePlotProps) {
     return {
       // Configuración del grid
       grid: isMobile
-        ? { left: 45, right: 20, top: 35, bottom: 65 }
-        : { left: 70, right: 40, top: 50, bottom: 90 },
+        ? { left: 45, right: 20, top: 35, bottom: 120 }
+        : { left: 70, right: 40, top: 50, bottom: 120 },
       
       // Toolbox con herramientas
       toolbox: {
