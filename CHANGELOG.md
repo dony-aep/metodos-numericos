@@ -2,6 +2,30 @@
 
 Todos los cambios importantes de este proyecto se documentan aquí.
 
+## [0.5.2] - 2026-12-14
+
+Versión de mantenimiento: las calculadoras aceptan funciones que antes rechazaban y evalúan las
+expresiones cuatro veces más rápido. Vuelve a dejar el proyecto en **0 vulnerabilidades**
+(`npm audit`).
+
+### Changed
+- Las expresiones que escribe el usuario se compilan una sola vez en lugar de interpretarse en
+  cada punto, y evaluarlas cuesta la cuarta parte: 100 000 evaluaciones bajan de 444 ms a 112 ms.
+  Afecta a todas las calculadoras, y sobre todo a las gráficas y a Euler con muchos pasos, que
+  evalúan la función cientos o miles de veces.
+
+### Fixed
+- Las calculadoras rechazaban con «La expresión no produce un valor numérico válido» funciones
+  correctas cuyo dominio no incluye x = 1, como `sqrt(x - 2) - 1`, `log(x - 2)` o
+  `ln(x - 1.5) + x`. La validación solo probaba ese punto; ahora prueba catorce valores entre
+  −1000 y 1000. Euler tenía el mismo fallo con f(x, y), que solo se probaba en (0, 1).
+
+### Security
+- Resueltas las 3 alertas de Dependabot: `cross-spawn` 7.1.2 corrige dos inyecciones de comandos
+  en Windows (`GHSA-w3gc-668g-rf8f` y `GHSA-m6qr-m48x-3xhh`), y `minimatch` 11.0.13 un fallo en
+  su caché compartida (`GHSA-3924-r96c-gp9w`). Las dos son transitivas del toolchain de lint y
+  del CLI de `shadcn`, y no llegan al bundle publicado.
+
 ## [0.5.1] - 2026-11-27
 
 Versión de mantenimiento, sin cambios en la interfaz ni en los cálculos. Vuelve a dejar el proyecto
