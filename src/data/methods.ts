@@ -444,10 +444,10 @@ export const NUMERICAL_METHODS: NumericalMethod[] = [
   },
 ];
 
-export function getMethodBySlug(slug: string) {
+export function getMethodBySlug(slug: string): NumericalMethod | undefined {
   return NUMERICAL_METHODS.find((method) => method.slug === slug);
 }
 
-export function getMethodsByFamily(family: MethodFamilyId) {
+export function getMethodsByFamily(family: MethodFamilyId): NumericalMethod[] {
   return NUMERICAL_METHODS.filter((method) => method.family === family);
 }
