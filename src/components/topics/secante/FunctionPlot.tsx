@@ -87,7 +87,7 @@ export function FunctionPlot({ functionExpr, iterations, x0, x1, root }: Functio
       return {
         // Configuración del grid
         grid: isMobile
-          ? { left: 40, right: 20, top: 40, bottom: 70 }
+          ? { left: 40, right: 20, top: 35, bottom: 120 }
           : { left: 60, right: 40, top: 60, bottom: 100 },
         
         // Toolbox con herramientas de zoom, reset y guardar imagen
@@ -110,7 +110,8 @@ export function FunctionPlot({ functionExpr, iterations, x0, x1, root }: Functio
             }
           },
           right: 20,
-          top: 10
+          top: isMobile ? 0 : 10,
+          ...(isMobile && { padding: 5 })
         },
         
         // Tooltip mejorado
@@ -146,13 +147,14 @@ export function FunctionPlot({ functionExpr, iterations, x0, x1, root }: Functio
         // Leyenda
         legend: {
           show: true,
+          type: isMobile ? 'scroll' : 'plain',
           data: [
             { name: 'f(x)', icon: 'roundRect' },
             ...(iterationData.length > 0 ? [{ name: 'Iteraciones', icon: 'circle' }] : []),
             ...(rootData.length > 0 ? [{ name: 'Raíz', icon: 'pin' }] : []),
             ...(secantLines.length > 0 ? [{ name: 'Secantes', icon: 'roundRect' }] : [])
           ],
-          bottom: 55,
+          bottom: isMobile ? 50 : 55,
           textStyle: {
             fontFamily: 'Google Sans, sans-serif',
             fontSize: 12,
@@ -165,7 +167,7 @@ export function FunctionPlot({ functionExpr, iterations, x0, x1, root }: Functio
           type: 'value',
           name: 'x',
           nameLocation: 'middle',
-          nameGap: 25,
+          nameGap: isMobile ? 28 : 25,
           nameTextStyle: {
             fontFamily: 'Google Sans, sans-serif',
             fontSize: 13,
