@@ -87,8 +87,8 @@ export function FunctionPlot({ functionExpr, iterations, x0, x1, root }: Functio
       return {
         // Configuración del grid
         grid: isMobile
-          ? { left: 40, right: 20, top: 40, bottom: 70, containLabel: false }
-          : { left: 60, right: 40, top: 60, bottom: 100, containLabel: false },
+          ? { left: 40, right: 20, top: 40, bottom: 70 }
+          : { left: 60, right: 40, top: 60, bottom: 100 },
         
         // Toolbox con herramientas de zoom, reset y guardar imagen
         toolbox: {
