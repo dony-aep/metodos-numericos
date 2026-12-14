@@ -1,5 +1,6 @@
 import type { NonlinearInput, NonlinearIteration, NonlinearResult } from '@/types/nonlinear';
 import { createMathFunction } from '@/utils/mathParser';
+import { derivativeOf } from '@/utils/numericalDiff';
 
 export function solveNonlinear(input: NonlinearInput): NonlinearResult {
   const f = createMathFunction(input.expression);
@@ -50,7 +51,7 @@ function solveBisection(f: (x: number) => number, input: NonlinearInput): Nonlin
 
 function solveNewton(f: (x: number) => number, input: NonlinearInput): NonlinearResult {
   const { tolerance, maxIterations } = input;
-  const df = input.derivative ? createMathFunction(input.derivative) : numericalDerivative(f);
+  const df = input.derivative ? createMathFunction(input.derivative) : derivativeOf(f);
   let x = input.x0!;
   const iterations: NonlinearIteration[] = [];
 
@@ -108,9 +109,4 @@ function solveSecant(f: (x: number) => number, input: NonlinearInput): Nonlinear
 
   const last = iterations[iterations.length - 1];
   return { method: 'secant', methodLabel: 'Secante', root: last.x, iterations, converged: false, message: `No convergió en ${maxIterations} iteraciones.` };
-}
-
-function numericalDerivative(f: (x: number) => number): (x: number) => number {
-  const h = 1e-7;
-  return (x: number) => (f(x + h) - f(x - h)) / (2 * h);
 }

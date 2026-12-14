@@ -1,17 +1,16 @@
 import { parse } from 'mathjs';
 
-export function createMathFunction(expression: string): (x: number) => number {
-  // Sanitize and convert common notations
-  const sanitized = expression
-    .replace(/\^/g, '^')  // Keep ^ as mathjs supports it
+export function sanitizeExpression(expression: string): string {
+  return expression
     .replace(/sen/gi, 'sin')
     .replace(/tg/gi, 'tan')
     .replace(/ln/gi, 'log')
     .replace(/raiz/gi, 'sqrt')
     .replace(/\|([^|]+)\|/g, 'abs($1)');
+}
 
-  // Parse once to validate and compile
-  const compiled = parse(sanitized).compile();
+export function createMathFunction(expression: string): (x: number) => number {
+  const compiled = parse(sanitizeExpression(expression)).compile();
 
   return (x: number): number => {
     try {

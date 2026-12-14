@@ -1,20 +1,9 @@
 import { parse } from 'mathjs';
-import { createMathFunction, validationXValues } from '@/utils/mathParser';
+import { createMathFunction, sanitizeExpression, validationXValues } from '@/utils/mathParser';
 import type { EulerInput, EulerStep, EulerResult } from '@/types/euler';
 
-/**
- * Sanitize and compile an expression f(x, y) into a callable two-variable function.
- */
 function createTwoVarFunction(expression: string): (x: number, y: number) => number {
-  const sanitized = expression
-    .replace(/\^/g, '^')
-    .replace(/sen/gi, 'sin')
-    .replace(/tg/gi, 'tan')
-    .replace(/ln/gi, 'log')
-    .replace(/raiz/gi, 'sqrt')
-    .replace(/\|([^|]+)\|/g, 'abs($1)');
-
-  const compiled = parse(sanitized).compile();
+  const compiled = parse(sanitizeExpression(expression)).compile();
 
   return (x: number, y: number): number => {
     try {

@@ -17,6 +17,10 @@ function centered(f: (x: number) => number, x: number, h: number): number {
   return (f(x + h) - f(x - h)) / (2 * h);
 }
 
+export function derivativeOf(f: (x: number) => number, h = 1e-7): (x: number) => number {
+  return (x) => centered(f, x, h);
+}
+
 function fivePoint(f: (x: number) => number, x: number, h: number): number {
   return (f(x - 2 * h) - 8 * f(x - h) + 8 * f(x + h) - f(x + 2 * h)) / (12 * h);
 }

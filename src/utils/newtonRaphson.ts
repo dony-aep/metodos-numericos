@@ -1,12 +1,13 @@
 import type { NewtonRaphsonInput, NewtonRaphsonIteration, NewtonRaphsonResult } from '@/types/newton-raphson';
 import { createMathFunction } from '@/utils/mathParser';
+import { derivativeOf } from '@/utils/numericalDiff';
 
 export function solveNewtonRaphson(input: NewtonRaphsonInput): NewtonRaphsonResult {
   const { expression, derivative, tolerance, maxIterations } = input;
   const f = createMathFunction(expression);
   const df = derivative.trim()
     ? createMathFunction(derivative)
-    : numericalDf(f);
+    : derivativeOf(f);
 
   let x = input.x0;
   const iterations: NewtonRaphsonIteration[] = [];
@@ -37,9 +38,4 @@ export function solveNewtonRaphson(input: NewtonRaphsonInput): NewtonRaphsonResu
 
   const last = iterations[iterations.length - 1];
   return { root: last.x, iterations, converged: false, expression, message: `No convergió en ${maxIterations} iteraciones.` };
-}
-
-function numericalDf(f: (x: number) => number): (x: number) => number {
-  const h = 1e-7;
-  return (x: number) => (f(x + h) - f(x - h)) / (2 * h);
 }
