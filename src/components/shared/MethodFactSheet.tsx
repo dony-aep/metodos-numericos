@@ -29,7 +29,7 @@ export function MethodFactSheet({ facts }: { facts: MethodFacts }) {
 interface PitfallProps {
   pitfall: MethodPitfall;
   /** Carga en la calculadora los parámetros que rompen el método. */
-  onLoadExample?: (example: Record<string, string>) => void;
+  onLoadExample?: ((example: Record<string, string>) => void) | undefined;
 }
 
 export function MethodPitfallNote({ pitfall, onLoadExample }: PitfallProps) {

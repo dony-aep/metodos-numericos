@@ -27,7 +27,7 @@ export function MarginGrid({
 
 interface MarginSectionProps {
   label?: string;
-  note?: string;
+  note?: string | undefined;
   children: ReactNode;
   /** El rótulo del margen se alinea arriba salvo que la sección sea muy alta. */
   sticky?: boolean;

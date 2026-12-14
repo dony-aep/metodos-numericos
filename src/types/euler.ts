@@ -6,7 +6,7 @@ export interface EulerInput {
   h: number;
   steps: number;
   /** Optional exact solution expression in terms of x for error comparison */
-  exactExpression?: string;
+  exactExpression?: string | undefined;
 }
 
 export interface EulerStep {

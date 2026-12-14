@@ -31,5 +31,5 @@ export interface LagrangeResult {
 
 export interface LagrangeInput {
   points: DataPoint[];
-  evaluateAt?: number;
+  evaluateAt?: number | undefined;
 }

@@ -18,7 +18,7 @@ export interface NumericalDiffInput {
   x: number;
   h: number;
   /** Optional exact derivative value for error comparison */
-  exactValue?: number;
+  exactValue?: number | undefined;
 }
 
 export interface NumericalDiffResult {

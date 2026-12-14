@@ -20,14 +20,14 @@ interface MethodModuleLayoutProps {
   inputTitle?: string;
   inputSection: ReactNode;
   /** Resultados divididos, cada parte con su rótulo en el margen. */
-  resultSections?: MethodSection[];
+  resultSections?: MethodSection[] | undefined;
   emptyState?: ReactNode;
   theorySection: ReactNode;
   /**
    * Carga en la calculadora los parámetros con los que el método falla. Los
    * módulos que lo pasan muestran el botón; los demás solo describen el caso.
    */
-  onLoadPitfall?: (example: Record<string, string>) => void;
+  onLoadPitfall?: ((example: Record<string, string>) => void) | undefined;
 }
 
 /**

@@ -6,7 +6,7 @@ export interface IntegrationInput {
   b: number;
   n: number;
   /** Optional exact value for error comparison */
-  exactValue?: number;
+  exactValue?: number | undefined;
 }
 
 export interface IntegrationMethodResult {

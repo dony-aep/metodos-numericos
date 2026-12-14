@@ -11,7 +11,7 @@ export interface NonlinearIteration {
 
 export interface NonlinearInput {
   expression: string;
-  derivative?: string;
+  derivative?: string | undefined;
   method: NonlinearMethod;
   a?: number;
   b?: number;

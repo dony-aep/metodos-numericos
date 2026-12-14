@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 interface FunctionInputProps {
   value: string;
   onChange: (value: string) => void;
-  error?: string;
+  error?: string | undefined;
 }
 
 const EXAMPLES = [

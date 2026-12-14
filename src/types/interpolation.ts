@@ -5,7 +5,7 @@ export interface DataPoint {
 
 export interface InterpolationInput {
   points: DataPoint[];
-  evaluateAt?: number;
+  evaluateAt?: number | undefined;
 }
 
 export interface DividedDifferenceTable {
