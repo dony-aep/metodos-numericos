@@ -14,11 +14,11 @@ function createTwoVarFunction(expression: string): (x: number, y: number) => num
     .replace(/raiz/gi, 'sqrt')
     .replace(/\|([^|]+)\|/g, 'abs($1)');
 
-  const node = parse(sanitized);
+  const compiled = parse(sanitized).compile();
 
   return (x: number, y: number): number => {
     try {
-      const result = node.evaluate({ x, y, e: Math.E, pi: Math.PI });
+      const result = compiled.evaluate({ x, y, e: Math.E, pi: Math.PI });
       return typeof result === 'number' ? result : NaN;
     } catch {
       return NaN;

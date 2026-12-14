@@ -11,11 +11,11 @@ export function createMathFunction(expression: string): (x: number) => number {
     .replace(/\|([^|]+)\|/g, 'abs($1)');
 
   // Parse once to validate and compile
-  const node = parse(sanitized);
+  const compiled = parse(sanitized).compile();
 
   return (x: number): number => {
     try {
-      const result = node.evaluate({ x, e: Math.E, pi: Math.PI });
+      const result = compiled.evaluate({ x, e: Math.E, pi: Math.PI });
       return typeof result === 'number' ? result : NaN;
     } catch {
       return NaN;
